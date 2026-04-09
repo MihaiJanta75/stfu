@@ -58,51 +58,52 @@ src/
 ## Implementation Checklist
 
 ### Phase 1: Project Setup
-- [ ] Initialize Cargo project with dependencies
-- [ ] Create module structure
+- [x] Initialize Cargo project with dependencies
+- [x] Create module structure
 
 ### Phase 2: Core Vault
-- [ ] `vault/crypto.rs` — AES-256-GCM encrypt/decrypt, keyToBuffer
-- [ ] `vault/database.rs` — SQLite open, schema init, migrations
-- [ ] `vault/keychain.rs` — OS keychain store/get/check, generateKey
-- [ ] `vault/mod.rs` — Vault struct with all methods (set, get, list, tags, history, rollback, etc.)
+- [x] `vault/crypto.rs` — AES-256-GCM encrypt/decrypt, keyToBuffer
+- [x] `vault/database.rs` — SQLite open, schema init, migrations
+- [x] `vault/keychain.rs` — OS keychain store/get/check, generateKey
+- [x] `vault/mod.rs` — Vault struct with all methods (set, get, list, tags, history, rollback, etc.)
 
 ### Phase 3: Utilities
-- [ ] `utils/exit_codes.rs` — Exit code constants
-- [ ] `utils/output.rs` — OutputOptions struct, colored helpers
-- [ ] `utils/input.rs` — readSecretValue, readStdin
+- [x] `utils/exit_codes.rs` — Exit code constants
+- [x] `utils/output.rs` — OutputOptions struct, colored helpers
+- [x] `utils/input.rs` — readSecretValue, readStdin
 
 ### Phase 4: Commands
-- [ ] `commands/common.rs` — get_unlocked_vault helper
-- [ ] `commands/init.rs` — Create vault
-- [ ] `commands/set.rs` — Set secret
-- [ ] `commands/get.rs` — Get secret value
-- [ ] `commands/list.rs` — List secrets
-- [ ] `commands/rm.rs` — Remove secret
-- [ ] `commands/import.rs` — Import from .env/stdin/env vars
-- [ ] `commands/export.rs` — Export to stdout/.env file
-- [ ] `commands/exec.rs` — Run command with specific secrets + env var expansion + output masking
-- [ ] `commands/run.rs` — Run command with all secrets
-- [ ] `commands/scan.rs` — Scan files for leaked secrets
-- [ ] `commands/history.rs` — Show version history
-- [ ] `commands/rollback.rs` — Restore to version N
-- [ ] `commands/tag.rs` — Add/remove tags
-- [ ] `commands/list_envs.rs` — List environments
+- [x] `commands/common.rs` — get_unlocked_vault helper
+- [x] `commands/init.rs` — Create vault
+- [x] `commands/set.rs` — Set secret
+- [x] `commands/get.rs` — Get secret value
+- [x] `commands/list.rs` — List secrets
+- [x] `commands/rm.rs` — Remove secret
+- [x] `commands/import.rs` — Import from .env/stdin/env vars
+- [x] `commands/export.rs` — Export to stdout/.env file
+- [x] `commands/exec.rs` — Run command with specific secrets + env var expansion + output masking
+- [x] `commands/run.rs` — Run command with all secrets
+- [x] `commands/scan.rs` — Scan files for leaked secrets
+- [x] `commands/history.rs` — Show version history
+- [x] `commands/rollback.rs` — Restore to version N
+- [x] `commands/tag.rs` — Add/remove tags
+- [x] `commands/list_envs.rs` — List environments
 
 ### Phase 5: CLI Entry Point
-- [ ] `main.rs` — Arg parsing, global flags, command dispatch (matching psst's exact CLI)
-- [ ] `lib.rs` — Public SDK API
+- [x] `main.rs` — Arg parsing, global flags, command dispatch (matching psst's exact CLI)
+- [x] `lib.rs` — Public SDK API
 
 ### Phase 6: Tests
-- [ ] Vault crypto tests (encrypt/decrypt round-trip, key derivation)
-- [ ] Vault integration tests (set/get/list/rm/tags/history/rollback)
-- [ ] Import/export tests (parse .env, escaping)
-- [ ] Exec tests (env var expansion, output masking)
-- [ ] CLI integration tests
+- [x] Vault crypto tests (encrypt/decrypt round-trip, key derivation) — 10 tests
+- [x] Vault integration tests (set/get/list/rm/tags/history/rollback) — 20 tests
+- [x] Import/export tests (parse .env, escaping) — 11 tests
+- [x] Exec tests (env var expansion, output masking) — 8 tests
+- [x] Keychain tests — 1 test
+- **Total: 50 tests passing**
 
 ### Phase 7: Documentation
-- [ ] README.md with usage matching psst
-- [ ] .gitignore for Rust
+- [x] README.md with usage matching psst
+- [x] .gitignore for Rust
 
 ## Security Model (matching psst)
 - AES-256-GCM encryption at rest

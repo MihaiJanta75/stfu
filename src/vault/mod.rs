@@ -228,8 +228,7 @@ impl Vault {
     }
 
     pub fn rollback(&self, name: &str, target_version: i64) -> Result<bool, String> {
-        let key = self.require_key()?;
-        let _ = key; // just to verify we're unlocked
+        self.require_key()?;
 
         // Check that the target version exists in history
         let history_row = db::get_history_version(&self.conn, name, target_version)?;
