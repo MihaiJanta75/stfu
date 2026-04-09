@@ -1,0 +1,24 @@
+[package]
+name = "stfu"
+version = "0.1.0"
+edition = "2024"
+description = "AI-native secrets manager. Agents use secrets without seeing them. Your secrets deserve silence."
+license = "MIT"
+keywords = ["secrets", "cli", "agent", "ai", "security", "encryption"]
+
+[dependencies]
+aes-gcm = "0.10"
+base64 = "0.22"
+colored = "3"
+rand = "0.9"
+rpassword = "7"
+regex-lite = "0.1"
+rusqlite = { version = "0.35", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[dev-dependencies]
+tempfile = "3"
+assert_cmd = "2"
+predicates = "3"
